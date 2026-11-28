@@ -1,0 +1,12 @@
+-- Usage rows for the png-squeeze-01 entry sessions.
+-- The query is the one bundle --help prints (step 1), with the
+-- model joined in. Run it with the muse.db tool AFTER the sessions
+-- have ended: Muse writes a message's usage row when the message is
+-- delivered, and a session's row appears only once the session ends.
+-- Build session (wrote main.ts, README, LICENSE; the whole side chat):
+-- root 85d6ea72-9c39-4c31-a9ce-2996ad30d2f1.
+-- egm-review sessions (read-only reviewers):
+-- design 84bb01da-1627-426f-9701-d89fde29324d,
+-- structural 198fd852-7a68-4548-bea0-bac341a2b083,
+-- implementation-readiness 430748b5-eb80-4906-82c7-12312843e016.
+SELECT u.agent_id AS agent_id, u.message_id AS message_id, u.created_at AS created_at, u.input_tokens AS input_tokens, u.output_tokens AS output_tokens, a.model AS model FROM agent.agent_message_token_usage u JOIN agent.agents a ON a.agent_id = u.agent_id WHERE u.agent_id IN ('85d6ea72-9c39-4c31-a9ce-2996ad30d2f1', '430748b5-eb80-4906-82c7-12312843e016', '84bb01da-1627-426f-9701-d89fde29324d', '198fd852-7a68-4548-bea0-bac341a2b083') ORDER BY u.created_at DESC LIMIT 500
